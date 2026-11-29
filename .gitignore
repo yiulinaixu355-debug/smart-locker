@@ -1,0 +1,16 @@
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# 编译产物
+out/
+bin/
+target/
+*.class
+
+# 数据与系统文件
+locker_data.txt
+.DS_Store
+Thumbs.db
+*.log
