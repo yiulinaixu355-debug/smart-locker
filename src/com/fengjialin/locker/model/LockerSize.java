@@ -1,8 +1,6 @@
 package com.fengjialin.locker.model;
 
-/**
- * 柜体规格：小、中、大。
- */
+/** 柜体规格：大、中、小。 */
 public enum LockerSize {
 
     LARGE("大"),
@@ -15,6 +13,7 @@ public enum LockerSize {
         this.label = label;
     }
 
+    /** 中文名称，用于控制台显示。 */
     public String getLabel() {
         return label;
     }

@@ -7,8 +7,8 @@ import java.nio.file.Path;
 
 /**
  * 柜体数据持久化。
- * 文件格式：柜号,手机号,取件码,存件时间戳（毫秒），一行一条。
- * 文件损坏或格式错误时提示并启用全新初始状态，程序不能崩溃。
+ * 文件里一行一条：柜号,手机号,取件码,存件时间戳。
+ * 文件坏了就提示一下，用全新的柜子继续跑，不能崩。
  */
 public class LockerRepository {
 
@@ -18,10 +18,7 @@ public class LockerRepository {
         this.file = Path.of(fileName);
     }
 
-    /**
-     * 启动时读取历史数据，恢复占用状态。
-     * 文件不存在或损坏时，保持柜体初始状态。
-     */
+    /** 启动时读文件，把占用状态恢复回来；文件不存在或坏了就保持初始状态。 */
     public void load(LockerRoom room) {
         // TODO 19.6：
         // 1. 文件不存在直接返回
@@ -30,9 +27,7 @@ public class LockerRepository {
         // 4. IO 异常也要捕获，不能往外抛
     }
 
-    /**
-     * 每次存件、取件后立即保存。
-     */
+    /** 每次存件或取件后调一次，把当前状态写回文件。 */
     public void save(LockerRoom room) {
         // TODO 19.7：
         // 只保存占用状态的柜体，格式 柜号,手机号,取件码,时间戳

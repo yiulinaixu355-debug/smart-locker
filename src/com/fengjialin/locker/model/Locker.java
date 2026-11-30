@@ -1,9 +1,6 @@
 package com.fengjialin.locker.model;
 
-/**
- * 一个柜体。
- * 空闲时 phone、pickupCode、storedAt 都为空（0 或 null）。
- */
+/** 一个柜体，同时保存这一格快件的手机号、取件码和存件时间。 */
 public class Locker {
 
     private final int id;
@@ -23,9 +20,7 @@ public class Locker {
         return status == LockerStatus.FREE;
     }
 
-    /**
-     * 存件：占用柜体并记录手机号、取件码、存件时间。
-     */
+    /** 存件：占用柜子，记下手机号、取件码和当前时间。 */
     public void occupy(String phone, String pickupCode, long storedAt) {
         this.status = LockerStatus.OCCUPIED;
         this.phone = phone;
@@ -33,9 +28,7 @@ public class Locker {
         this.storedAt = storedAt;
     }
 
-    /**
-     * 取件：清空关联信息，恢复空闲。
-     */
+    /** 取件：清空信息，恢复空闲。 */
     public void release() {
         this.status = LockerStatus.FREE;
         this.phone = null;

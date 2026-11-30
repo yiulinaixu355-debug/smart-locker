@@ -5,9 +5,7 @@ import com.fengjialin.locker.storage.LockerRepository;
 import com.fengjialin.locker.util.InputReader;
 import com.fengjialin.locker.view.ConsoleView;
 
-/**
- * 程序入口：只负责组装对象并启动主菜单。
- */
+/** 程序入口：只负责组装对象和跑主菜单，业务逻辑都在别的类里。 */
 public class Main {
 
     private static final String DATA_FILE = "locker_data.txt";

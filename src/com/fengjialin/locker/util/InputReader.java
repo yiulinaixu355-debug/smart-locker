@@ -3,15 +3,14 @@ package com.fengjialin.locker.util;
 import java.util.Arrays;
 import java.util.Scanner;
 
-/**
- * 控制台输入：所有读取都带校验，非法输入提示后重来，不把异常抛给调用方。
- */
+/** 控制台输入：读进来就校验，非法输入提示后重来，不往外抛异常。 */
 public class InputReader {
 
     private static final String[] YES_NO = {"Y", "N"};
 
     private final Scanner scanner = new Scanner(System.in);
 
+    /** 读一个 [min, max] 之间的整数。 */
     public int readInt(String prompt, int min, int max) {
         while (true) {
             System.out.print(prompt);
@@ -35,6 +34,7 @@ public class InputReader {
         }
     }
 
+    /** 读一行非空文本。 */
     public String readLine(String prompt) {
         while (true) {
             System.out.print(prompt);
@@ -46,9 +46,7 @@ public class InputReader {
         }
     }
 
-    /**
-     * 读取 11 位纯数字手机号。
-     */
+    /** 读 11 位手机号。 */
     public String readPhone(String prompt) {
         while (true) {
             String phone = readLine(prompt);
@@ -59,6 +57,7 @@ public class InputReader {
         }
     }
 
+    /** 读一个指令，只接受数组里的值，忽略大小写。 */
     public String readCommand(String prompt, String[] allowed) {
         while (true) {
             System.out.print(prompt);
@@ -79,6 +78,7 @@ public class InputReader {
         }
     }
 
+    /** 读 Y/N，选 Y 返回 true。 */
     public boolean readYesNo(String prompt) {
         return "Y".equals(readCommand(prompt + "（Y/N）：", YES_NO));
     }

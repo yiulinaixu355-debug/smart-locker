@@ -3,10 +3,7 @@ package com.fengjialin.locker.model;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 快递柜整体：固定 100 个柜体，编号 1~100。
- * 规格分配：1~30 大柜，31~70 中柜，71~100 小柜。
- */
+/** 柜体列表：固定 100 个，1~30 大柜、31~70 中柜、71~100 小柜。 */
 public class LockerRoom {
 
     private static final int TOTAL = 100;
@@ -20,7 +17,6 @@ public class LockerRoom {
     }
 
     private void initLockers() {
-        // 1~30 用 LockerSize.LARGE，31~70 用 MEDIUM，71~100 用 SMALL
         lockers.clear();
         for ( int id = 1; id <= TOTAL; id++ ) {
             LockerSize size;
@@ -35,9 +31,7 @@ public class LockerRoom {
         }
     }
 
-    /**
-     * 按柜号顺序找该规格的第一个空闲柜体，找不到返回 null。
-     */
+    /** 按柜号顺序找该规格的第一个空闲柜，没有就返回 null。 */
     public Locker findFreeLocker(LockerSize size) {
         for (Locker locker : lockers) {
             if ( locker.getSize() == size && locker.isFree() ) {
@@ -47,6 +41,7 @@ public class LockerRoom {
         return null;
     }
 
+    /** 按柜号查柜子，编号越界返回 null。 */
     public Locker findById(int id) {
         if ( id < 1 || id > TOTAL ) {
             return null;
@@ -55,9 +50,7 @@ public class LockerRoom {
         return lockers.get(id - 1);
     }
 
-    /**
-     * 查询某个手机号下所有未取件记录。
-     */
+    /** 查这个手机号名下所有没取的件。 */
     public List<Locker> findByPhone(String phone) {
         List<Locker> result = new ArrayList<>();
         if ( phone == null ) {
@@ -72,9 +65,7 @@ public class LockerRoom {
         return result;
     }
 
-    /**
-     * 判断取件码是否已经被占用（用于保证唯一）。
-     */
+    /** 这个取件码有没有被用过，用来保证唯一，忽略大小写。 */
     public boolean existsPickupCode(String pickupCode) {
         if ( pickupCode == null ) {
             return false;
