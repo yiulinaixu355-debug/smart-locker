@@ -10,6 +10,8 @@ import java.util.List;
 public class LockerRoom {
 
     private static final int TOTAL = 100;
+    private static final int LARGE_END = 30;
+    private static final int MEDIUM_END = 70;
 
     private final List<Locker> lockers = new ArrayList<>();
 
@@ -18,36 +20,71 @@ public class LockerRoom {
     }
 
     private void initLockers() {
-        // TODO 19.1：清空后重新生成 100 个柜体
         // 1~30 用 LockerSize.LARGE，31~70 用 MEDIUM，71~100 用 SMALL
+        lockers.clear();
+        for ( int id = 1; id <= TOTAL; id++ ) {
+            LockerSize size;
+            if ( id <= LARGE_END ) {
+                size = LockerSize.LARGE;
+            } else if ( id <= MEDIUM_END ) {
+                size = LockerSize.MEDIUM;
+            } else {
+                size = LockerSize.SMALL;
+            }
+            lockers.add(new Locker(id,size));
+        }
     }
 
     /**
      * 按柜号顺序找该规格的第一个空闲柜体，找不到返回 null。
      */
     public Locker findFreeLocker(LockerSize size) {
-        // TODO 19.2
+        for (Locker locker : lockers) {
+            if ( locker.getSize() == size && locker.isFree() ) {
+                return locker;
+            }
+        }
         return null;
     }
 
     public Locker findById(int id) {
-        // TODO 19.3：按编号查找，非法编号返回 null
-        return null;
+        if ( id < 1 || id > TOTAL ) {
+            return null;
+        }
+
+        return lockers.get(id - 1);
     }
 
     /**
      * 查询某个手机号下所有未取件记录。
      */
     public List<Locker> findByPhone(String phone) {
-        // TODO 19.4
-        return new ArrayList<>();
+        List<Locker> result = new ArrayList<>();
+        if ( phone == null ) {
+            return result;
+        }
+        phone = phone.trim();
+        for ( Locker locker : lockers ) {
+            if ( !locker.isFree() && phone.equals(locker.getPhone())) {
+                result.add(locker);
+            }
+        }
+        return result;
     }
 
     /**
      * 判断取件码是否已经被占用（用于保证唯一）。
      */
     public boolean existsPickupCode(String pickupCode) {
-        // TODO 19.5
+        if ( pickupCode == null ) {
+            return false;
+        }
+
+        for ( Locker locker : lockers ) {
+            if ( !locker.isFree() && pickupCode.equalsIgnoreCase(locker.getPickupCode())) {
+                return true;
+            }
+        }
         return false;
     }
 
