@@ -6,8 +6,6 @@ import java.util.Scanner;
 /** 控制台输入：读进来就校验，非法输入提示后重来，不往外抛异常。 */
 public class InputReader {
 
-    private static final String[] YES_NO = {"Y", "N"};
-
     private final Scanner scanner = new Scanner(System.in);
 
     /** 读一个 [min, max] 之间的整数。 */
