@@ -99,7 +99,4 @@ public class LockerRepository {
         }
     }
 
-    public Path getFile() {
-        return file;
-    }
 }

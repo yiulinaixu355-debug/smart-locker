@@ -101,10 +101,7 @@ public class LockerService {
     public void load() {
         repository.load(room);
     }
-
-    public void save() {
-        repository.save(room);
-    }
+    
 
     /** 找这个手机号名下、取件码匹配的柜子。 */
     private Locker findLocker(String phone, String pickupCode) {

@@ -83,7 +83,4 @@ public class LockerRoom {
         return lockers;
     }
 
-    public int total() {
-        return TOTAL;
-    }
 }

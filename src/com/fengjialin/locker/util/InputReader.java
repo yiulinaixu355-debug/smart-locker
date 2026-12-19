@@ -78,11 +78,6 @@ public class InputReader {
         }
     }
 
-    /** 读 Y/N，选 Y 返回 true。 */
-    public boolean readYesNo(String prompt) {
-        return "Y".equals(readCommand(prompt + "（Y/N）：", YES_NO));
-    }
-
     public void close() {
         scanner.close();
     }
